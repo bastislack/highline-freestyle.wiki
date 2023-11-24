@@ -1,0 +1,92 @@
+Internationalization of the UI in the project is handled with the `vue-i18n` package. Here is how to internationalize a component of yours.
+
+## The noninternationalized component
+
+Starting with an example `HelloWorld.vue` component where the text should be translated.
+
+> `/src/components/HelloWorld.vue`
+> ```vue
+> <template>
+>   <h1>
+>     Hello World.
+>   </h1>
+>   <div>
+>     Nice to have you here :)
+>   </div>
+> </template>
+> ```
+
+## Adding internationalization to the component
+
+1. Create a directory inside the `/src/i18n` directory or any of its subdirectories. The potential subdirectory and the name of your directory should be descriptive of the component that the translations are for. In our case: `/src/i18n/helloworld`
+
+2. Create a json-file for the English version first. Name the file like the folder you just created:
+   > `src/i18n/helloworld/helloworld.en.json`
+   > ```json
+   > {
+   >   "greeting": "Hello World.",
+   >   "content": "Nice to have you here :)"
+   > }
+   > ```
+   In this document you specify a key for every text element you want to translate, in this case "greeting" and "content" together with the appropriate text.
+
+3. Add the following typescript file to the folder and update both the name of the typescript file to the name of the folder and and the name of the imported json file to the one you just created.
+   > `src/i18n/helloworld/helloworld.ts`
+   > ```ts
+   > import en from "./helloworld.en.json"
+   > 
+   > export default ({
+   >   en
+   > })
+   > ```
+
+4. Now add the this small boilerplate code to the script section of the component and replace the text parts that should be translated as follows:
+   > `/src/components/HelloWorld.vue`
+   > ```vue
+   > <script>
+   > import messages from "../i18n/helloworld/helloworld"
+   > 
+   > const i18n = useI18n({
+   >   messages,
+   >   useScope: "local"
+   > })  
+   > 
+   > const {t} = i18n;
+   > </script>
+   >
+   > <template>
+   >   <h1>
+   >     {{ t("greeting") }}
+   >   </h1>
+   >   <div>
+   >     {{ t("content") }}
+   >   </div>
+   > </template>
+   > ```
+   
+   The `{{ t(<key>) }}` snippet will load in the appropriate content, specified for that key in the currently active language. Currently there only is an English translation so no matter what language is active, i18n will fall back to this version.
+
+
+## Adding another language
+
+Adding another language shall be shown by adding a German translation. Simply add an additional json file to the previously created folder (this time with the `.de.json` suffix) which contains the same keys as the English version but has the contents translated:
+   > `/src/i18n/helloworld/helloworld.de.json`
+   > ```json
+   > {
+   >   "greeting": "Hello Welt.",
+   >   "content": "Schön, dass du da bist :)"
+   > }
+   > ```
+
+   And add import and export the file in the appropriate typescript file. In our example that is would be
+   > `src/i18n/helloworld/helloworld.ts`
+   > ```ts
+   > import en from "./helloworld.en.json"
+   > import de from "./helloworld.de.json"
+   > 
+   > export default ({
+   >   en, de
+   > })
+   > ```
+
+   Voilà, you're done.

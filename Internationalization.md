@@ -1,4 +1,11 @@
-Internationalization of the UI in the project is handled with the `vue-i18n` package. Here is how to internationalize a component of yours.
+# General
+Internationalization of the UI in the project is handled with the `vue-i18n` package.
+
+_All components in the repo should be available in English, with translations into Spanish and French._
+
+# Adding internationalization to a component
+
+Here is how to internationalize a component of yours.
 
 ## The non-internationalized component
 

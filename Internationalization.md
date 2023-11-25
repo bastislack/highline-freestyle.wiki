@@ -18,7 +18,7 @@ Starting with an example `HelloWorld.vue` component where the text should be tra
 >     Hello World.
 >   </h1>
 >   <div>
->     Nice to have you here :)
+>     This is an example :)
 >   </div>
 > </template>
 > ```
@@ -32,7 +32,7 @@ Starting with an example `HelloWorld.vue` component where the text should be tra
    > ```json
    > {
    >   "greeting": "Hello World.",
-   >   "content": "Nice to have you here :)"
+   >   "content": "This is an example :)"
    > }
    > ```
    In this document you specify a key for every text element you want to translate, in this case "greeting" and "content" together with the appropriate text.
@@ -76,12 +76,12 @@ Starting with an example `HelloWorld.vue` component where the text should be tra
 
 ## Adding another language
 
-Adding another language shall be shown by adding a German translation. Simply add an additional json file to the previously created folder (this time with the `.de.json` suffix) which contains the same keys as the English version but has the contents translated:
-   > `/src/i18n/helloworld/helloworld.de.json`
+Adding another language shall be shown by adding a Spanish translation. Simply add an additional json file to the previously created folder (this time with the `.es.json` suffix, use `.fr.json` for French) which contains the same keys as the English version but has the contents translated:
+   > `/src/i18n/helloworld/helloworld.es.json`
    > ```json
    > {
-   >   "greeting": "Hello Welt.",
-   >   "content": "Schön, dass du da bist :)"
+   >   "greeting": "Hola mundo.",
+   >   "content": "Este es un ejemplo:)"
    > }
    > ```
 
@@ -89,10 +89,10 @@ Adding another language shall be shown by adding a German translation. Simply ad
    > `src/i18n/helloworld/helloworld.ts`
    > ```ts
    > import en from "./helloworld.en.json"
-   > import de from "./helloworld.de.json"
+   > import de from "./helloworld.es.json"
    > 
    > export default ({
-   >   en, de
+   >   en, es
    > })
    > ```
 

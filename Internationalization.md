@@ -1,6 +1,6 @@
 Internationalization of the UI in the project is handled with the `vue-i18n` package. Here is how to internationalize a component of yours.
 
-## The noninternationalized component
+## The non-internationalized component
 
 Starting with an example `HelloWorld.vue` component where the text should be translated.
 
@@ -40,7 +40,7 @@ Starting with an example `HelloWorld.vue` component where the text should be tra
    > })
    > ```
 
-4. Now add the this small boilerplate code to the script section of the component and replace the text parts that should be translated as follows:
+4. Now add the this small boilerplate code to the script section of the component and replace the text parts that should be translated as follows (make sure to adjust the path in the first line (`import message from "<path>"`) to your case):
    > `/src/components/HelloWorld.vue`
    > ```vue
    > <script>

@@ -6,7 +6,12 @@
 
 ## Abstract
 
+On a technical level all of the following elements are defined. Practically, on a business level, all classes, tables and enums serve the purpose of properly storing Tricks and Combos.
+![img](https://github.com/bastislack/highline-freestyle/blob/rewrite/src/lib/database/db-schema.drawio.png)
+
+
 ## Implementation
+
 
 ## Updating of official tricks
 

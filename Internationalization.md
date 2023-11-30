@@ -86,7 +86,7 @@ Adding another language shall be shown by adding a Spanish translation. Simply a
    > ```
 
    And add import and export the file in the appropriate typescript file. In our example that is would be
-   > `src/i18n/helloworld/helloworld.ts`
+   > `src/i18n/helloworld.ts`
    > ```ts
    > import en from "./helloworld/helloworld.en.json"
    > import de from "./helloworld/helloworld.es.json"

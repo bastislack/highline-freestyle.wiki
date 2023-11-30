@@ -4,8 +4,14 @@
 
 # Data Schema
 
+## Abstact
+
+## Implementation
+
 ## Updating of official tricks
 
+
+# Reading from and writing to the database
 
 
 # Loading of official tricks

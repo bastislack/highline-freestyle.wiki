@@ -4,7 +4,7 @@
 
 # Data Schema
 
-## Abstact
+## Abstract
 
 ## Implementation
 

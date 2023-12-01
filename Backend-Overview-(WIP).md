@@ -17,7 +17,9 @@ When dealing with tricks and combos, all database transactions are hidden away b
 ![dbobjectAndDbObjectDao drawio](https://github.com/bastislack/highline-freestyle/assets/33333283/ffebd916-590c-4812-96a8-c0c80a3c4e03)
 
 
-Fetching, deleting and the creation of tricks is done through the DAOs. When creating or fetching a trick / combo they return a `Trick` or `Combo` object. As these implement the DbObject-"interface", they have to provide a `persist`-method. This is used for persisting the object to the database, i.e. saving it. In short: Create, Read and Delete through the DAOs, Updates through the objects themselves.
+Fetching and the creation of tricks is done through the DAOs. When creating or fetching a trick / combo they return a `Trick` or `Combo` object. As these implement the DbObject-"interface", they have to provide a `persist`. This is used for persisting the object to the database, i.e. saving / updating. They further have to provide a `delete`-method for deleting the trick or combo. In short: Create and Read through the DAOs, Updates and Deletes through the objects themselves.
+
+Neither the DAOs nor the DbObjects protect against the deletion of official tricks. 
 
 # Practical usage (code)
 

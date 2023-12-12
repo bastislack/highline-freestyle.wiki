@@ -8,7 +8,16 @@
 ## Database level
 
 On a technical level all of the following elements are defined. Practically, on a business level, all classes, tables and enums serve the purpose of properly storing Tricks and Combos.
+
 ![img](https://github.com/bastislack/highline-freestyle/blob/rewrite/src/lib/database/db-schema.drawio.png)
+
+### StickableStatus: Official, Custom or Archived
+
+It is important to understand that the primary key of both tricks and combos is always a composition of their id _and_ their "status". This status can be "official", "custom" or "archived". This means, that official and custom (and archived) tricks do not share the same id space. Two tricks can have the same id and only differ in being and official and a custom trick.
+
+The meaning of Official and Custom should be clear: Official tricks are provided with the app, are defined by the developers and can not be altered or deleted by the user (except for the metadata). Custom tricks are created by the user and can be altered arbitrarily or be deleted by the user.
+
+Archived is less obvious and exists for one special case: If an official trick or combo gets deleted and has previously existed in the users database it is not simply deleted. After all, the user might still want to have the trick / combo in his or her list even though it is not an official one anymore. Therefore, when an official trick is deleted by the developers, the status of the trick on the users devices is changed to "Archived". Then the user is prompted on whether the trick should be deleted or converted into a custom trick.
 
 
 ## Practical usage (abstract)

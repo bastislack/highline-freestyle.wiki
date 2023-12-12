@@ -110,3 +110,5 @@ Official tricks are updated in the Google Sheet and only there. When the develop
 When the user the updates the app, they receive the new official stickables via the yaml-files. This means that they still need to be updated in the users database. This is fairly straight forward, except for when official stickables get removed from the app. Then these tricks get converted into "archived" stickables on the user side and the user gets promped whether the stickables should be converted to custom ones or whether they should be deleted. The process can be seen in the following flowchart:
 
 ![update_process drawio](https://github.com/bastislack/highline-freestyle/assets/33333283/09394957-7462-4bc3-a173-d65bdcbfa3b0)
+
+The flowchart displays the functional level but not necessarily the implementation on the technical level. 

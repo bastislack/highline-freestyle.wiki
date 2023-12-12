@@ -2,6 +2,7 @@
 > This article is still being written. It is therefore not complete and has a good chance to contain incorrect information.
 
 
+
 # Data Schema
 
 ## Database level
@@ -21,7 +22,46 @@ Fetching and the creation of tricks is done through the DAOs. When creating or f
 
 Neither the DAOs nor the DbObjects protect against the deletion of official tricks. 
 
+
+
 # Practical usage (code)
+
+How data is handles on a code level shall be explained with an example. We want to load the official trick with the id 42, update the `isFavourite` attribute of the trick and then persist the change to the database. The `changed` attribute will be demonstrated along the way.
+
+## Loading the trick
+First we use the `tricksDao` to fetch the trick we want from the database.
+```js
+import { tricksDao } from '../lib/database';
+
+const entry = await tricksDao.getById(42, "official");
+```
+
+Since the `getById`-function simply returns `undefined` if the trick is not in the database, we can do a simple check if the trick existed: 
+```js
+if(!entry) {
+  throw new Error("Doesn't exist!")
+}
+```
+
+## Updating attributes
+Updating the `isFavourite` attibute as storing it is as simple as executing the following two lines:
+```js
+entry.isFavourite = true;
+await entry.persist()
+```
+Attibutes can simple be manipulated on the js object and then, once the changes should be stored, the `persist`-function is called.
+
+In order to check whether the objects attributes have been changed relative to the values in the database, the `changed` attribute can be used. To demonstrate this, consider the outputs of the console logs that were added to the previous code snippet. The outputs are based on the assumption that `isFavourite` is `false` in the database.
+```js
+console.log(entry.changed) // -> false
+
+entry.isFavourite = true;
+console.log(entry.changed) // -> true
+
+await entry.persist()
+console.log(entry.changed) // -> false
+```
+
 
 
 # Loading of official tricks

@@ -24,11 +24,11 @@ Neither the DAOs nor the DbObjects protect against the deletion of official tric
 
 
 
-# Practical usage (code)
+## Practical usage (code)
 
 How data is handles on a code level shall be explained with an example. We want to load the official trick with the id 42, update the `isFavourite` attribute of the trick and then persist the change to the database. The `changed` attribute will be demonstrated along the way.
 
-## Loading the trick
+### Loading the trick
 First we use the `tricksDao` to fetch the trick we want from the database.
 ```js
 import { tricksDao } from '../lib/database';
@@ -43,7 +43,7 @@ if(!entry) {
 }
 ```
 
-## Updating attributes
+### Updating attributes
 Updating the `isFavourite` attibute as storing it is as simple as executing the following two lines:
 ```js
 entry.isFavourite = true;

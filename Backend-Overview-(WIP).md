@@ -1,6 +1,9 @@
 > [!WARNING]
 > This article is still being written. It is therefore not complete and has a good chance to contain incorrect information.
 
+This page should give an overview over the data structure and backend of the app. This is not a full description of all details and it never will be. It is more of a collection of important pieces of information and graphics and can be used to point to when talking about the system or as a reference when working on the app. If you are only looking for how to programmatically interact with the backend, refer to sections [Database level](#database-level) and [Practical usage (code)](#practical-usage-(code)).
+
+The most relevant thread on how we ended up on this design can be found in Issue #239.
 
 
 # Data Schema
@@ -73,14 +76,16 @@ console.log(entry.changed) // -> false
 
 
 
-# Loading of official tricks
+# Official tricks / combos
+
+## Loading of official tricks / combos
 
 An overview of the data flow from the Google sheet can be seen in the following graphic. A detailed description can be found below.
 
 ![dataflow drawio](https://github.com/bastislack/highline-freestyle/assets/33333283/455e0d33-5932-4b39-af3c-9482757e017f)
 
 
-## 1. From the Google Sheet to the App
+### 1. From the Google Sheet to the App
 
 The source of truth for the official tricks and combos is the [Google Sheet](https://docs.google.com/spreadsheets/d/1amLK2b6BQkJ10I3LcbUe-D-wgQpHkcgoIrL10TPkHPo). It can be edited only by @bastislack, while every other person can only make comments to recommend changes.
 
@@ -91,11 +96,16 @@ Both tricks and combos are fetched from the Google Sheet via a GitHub Action, wh
 Once the tricks are in the project as yaml-files, they are then managed by a [custom virtual module](https://github.com/bastislack/highline-freestyle/blob/rewrite/src/data/viteDataPlugin.ts#L10-L29). This module exposes the content of the yaml-files to the rest of the App as js objects. It exposes all tricks, all combos and a hash based on all tricks and combos.
 
 
-## 2. Internal handling of official tricks
+### 2. Internal handling of official tricks
 
 On startup the App checks if the hash stored in the user's local database is different from the one exposed by the virtual module. A difference in the hash indicates that the data in the database is not current and needs to be updated. Therefore, if the hash are different from each other, the official tricks and combos in the local database are updated. This procedure is implemented [here](https://github.com/bastislack/highline-freestyle/blob/rewrite/src/lib/database/official/index.ts) and more information on how updating works can be found in [here](#updating-of-official-tricks) in this article.
 
 From there on out the App works as usual by making use of the local database.
 
 
-# Updating of official tricks
+## Updating of official tricks
+
+Official tricks are updated in the Google Sheet and only there. When the developers decide that the changes should be added to the app, the GitHub action is triggered and the updates of the sheet are applied to the app in the form of updating the yaml-files.
+
+When the user the updates the app, they receive the new official stickables via the yaml-files. This means that they still need to be updated in the users database. This is fairly straight forward, except for when official stickables get removed from the app. Then these tricks get converted into "archived" stickables on the user side and the user gets promped whether the stickables should be converted to custom ones or whether they should be deleted. The process can be seen in the following flowchart: 
+![deletion_process drawio](https://github.com/bastislack/highline-freestyle/assets/33333283/acfceac5-6a23-4390-90c4-d89dcfc6dd63)

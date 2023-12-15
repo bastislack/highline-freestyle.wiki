@@ -51,12 +51,13 @@ Starting with an example `HelloWorld.vue` component where the text should be tra
    > `/src/components/HelloWorld.vue`
    > ```vue
    > <script>
-   > import messages from "../i18n/helloworld"
+   > import { useI18n } from 'vue-i18n';
+   > import messages from "../i18n/helloworld";
    > 
    > const i18n = useI18n({
    >   messages,
    >   useScope: "local"
-   > })  
+   > });
    > 
    > const {t} = i18n;
    > </script>

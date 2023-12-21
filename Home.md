@@ -7,3 +7,4 @@ Here you can find information for developers. All in the wiki is relevant only f
 
 ## Work in Progress
 - [Backend overview](https://github.com/bastislack/highline-freestyle/wiki/Backend-Overview)
+- [Colors](https://github.com/bastislack/highline-freestyle/wiki/Colors)

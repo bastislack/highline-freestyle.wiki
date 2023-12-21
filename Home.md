@@ -6,4 +6,4 @@ Here you can find information for developers. All in the wiki is relevant only f
 - [Internationalization](https://github.com/bastislack/highline-freestyle/wiki/Internationalization)
 
 ## Work in Progress
-- [Backend overview](https://github.com/bastislack/highline-freestyle/wiki/Backend-Overview-(WIP))
+- [Backend overview](https://github.com/bastislack/highline-freestyle/wiki/Backend-Overview)

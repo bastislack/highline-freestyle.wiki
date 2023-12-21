@@ -18,8 +18,22 @@ Most of the rational for the following color system can be found in issue [#309]
 | secondary-foreground | ![#0f172a](https://placehold.co/50x32/0f172a/0f172a.png) |
 
 ## Muted
+| | |
+| --- | --- |
+| muted | ![#f1f5f9](https://placehold.co/50x32/f1f5f9/f1f5f9.png) |
+| muted-foreground | ![#64748b](https://placehold.co/50x32/64748b/64748b.png) |
+
+## Accent
+| | |
+| --- | --- |
+| accent | ![#f1f5f9](https://placehold.co/50x32/f1f5f9/f1f5f9.png) |
+| accent-foreground | ![#0f172a](https://placehold.co/50x32/0f172a/0f172a.png) |
 
 ## Destructive
+|  | 50 | 150 | 300 | | 700 | 900 | 950 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| destructive | ![#fcefef](https://placehold.co/50x32/fcefef/fcefef.png) | ![#fde8e8](https://placehold.co/50x32/fde8e8/fde8e8.png) | ![#f7a1a1](https://placehold.co/50x32/f7a1a1/f7a1a1.png) | ![#ef4444](https://placehold.co/50x32/ef4444/ef4444.png) | ![#bc1010](https://placehold.co/50x32/bc1010/bc1010.png) | ![#8d0c0c](https://placehold.co/50x32/8d0c0c/8d0c0c.png) | ![#5e0808](https://placehold.co/50x32/5e0808/5e0808.png) |
+| destructive-foreground | | | | ![#f8fafc](https://placehold.co/42x28/f8fafc/f8fafc.png) | | | |
 
 ## Skill level
 

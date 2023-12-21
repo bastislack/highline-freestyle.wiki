@@ -12,6 +12,10 @@ Most of the rational for the following color system can be found in issue [#309]
 | primary-foreground | | | | ![#f8fafc](https://placehold.co/42x28/f8fafc/f8fafc.png) | | | |
 
 ## Secondary
+| | |
+| --- | --- |
+| secondary | ![#f1f5f9](https://placehold.co/50x32/f1f5f9/f1f5f9.png) |
+| secondary-foreground | ![#0f172a](https://placehold.co/50x32/0f172a/0f172a.png) |
 
 ## Muted
 

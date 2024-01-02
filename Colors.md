@@ -1,9 +1,8 @@
-> [!WARNING]
-> This article is still being written. It is therefore not complete and has a good chance to contain incorrect information.
-
 Most of the rational for the following color system can be found in issue [#309](https://github.com/bastislack/highline-freestyle/issues/309).
 
 # Color theme
+
+For the app we use the color theme colors for both our own components and the shadcn components which use the theme colors automatically. The theme can mainly be described as "Primay and Grey". All theme colors are shown and explained in the following section. For colors that are only needed sporadically, the standard TailwindCSS colors are used (see last section).
 
 ## All colors
 

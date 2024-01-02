@@ -4,6 +4,8 @@ Most of the rational for the following color system can be found in issue [#309]
 
 For the app we use the color theme colors for both our own components and the shadcn components which use the theme colors automatically. The theme can mainly be described as "Primay and Grey". All theme colors are shown and explained in the following section. For colors that are only needed sporadically, the standard TailwindCSS colors are used (see last section).
 
+There currently is and for the foreseeable future there will only be a light theme.
+
 ## All colors
 
 To use the colors they are written in the form `row-column`, like for example `secondary-300`, `primary` or `destructive-foreground`. Then use them like regular TailwindCSS colors. To set the background to the primary color for example use `bg-primary`. See the descriptions in the following section for explanations on when to use which color.

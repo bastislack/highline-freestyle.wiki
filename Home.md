@@ -4,7 +4,7 @@ Here you can find information for developers. All in the wiki is relevant only f
 
 ## Pages
 - [Internationalization](https://github.com/bastislack/highline-freestyle/wiki/Internationalization)
+- [Colors](https://github.com/bastislack/highline-freestyle/wiki/Colors)
 
 ## Work in Progress
 - [Backend overview](https://github.com/bastislack/highline-freestyle/wiki/Backend-Overview)
-- [Colors](https://github.com/bastislack/highline-freestyle/wiki/Colors)

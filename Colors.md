@@ -5,6 +5,10 @@ Most of the rational for the following color system can be found in issue [#309]
 
 # Color theme
 
+## All colors
+
+To use the colors they are written in the form `row-column`, like for example `secondary-300`, `primary` or `destructive-foreground`. Then use them like regular TailwindCSS colors. To set the background to the primary color for example use `bg-primary`. See the descriptions in the following section for explanations on when to use which color.
+
 |  | 50 | 150 | 300 | | 700 | 900 | 950 | foreground |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | **Main** |
@@ -31,5 +35,21 @@ Most of the rational for the following color system can be found in issue [#309]
 | card | | | | ![#ffffff](https://placehold.co/50x32/ffffff/ffffff.png) | | | | ![#020817](https://placehold.co/50x32/020817/020817.png) |
 | popover | | | | ![#ffffff](https://placehold.co/50x32/ffffff/ffffff.png) | | | | ![#020817](https://placehold.co/50x32/020817/020817.png) |
 
+## Which color for which purpose?
+
+- **Primary:** Used in the traditional sense. Whenever color is needed, the primary color is used. It marks clickable or important objects. The primary color comes in multiple different shades.
+- **Secondary:** Used for filled elements that shouldn't be of the primary color. Buttons of less importance, badges, icons if needed, separator lines, a darker (not dark) color etc. It is supposed to be used as a background color only, not a text color. Use secondary-foreground for text. If a muted color is needed for text refer to the `muted-foreground` color. This will always be a very desaturated color (grey at the moment).
+- **Accent:** Used for interactive elements: Hovers, selected dropdown items, etc. Here too, accent is only used for the background, accent-foreground for text. If a muted color is needed for text refer to the `muted-foreground` color. This will always be a very desaturated color (grey at the moment).
+- **Muted:** Used for inactive or less important elements. If it is less prominent than secondary, used muted (they only differ in their foreground color anyways). `muted-foreground` should be used for grey / lighter text.
+- **Destructive:** Used as the name implies for elements and actions related to destructive events or errors. The destructive color comes in multiple shades.
+
+---
+
+- **Skill**: Use as `skill1`, `skill2`, ..., `skill7` to indicated the skill level / stick frequency that a user is achieving for a stickable. Note that there is no hyphen between `skill` and the number. This is done intentionally to allow for different shades of each color in the future. At the moment only the main shade is needed but if end up needing more shades during the development, feel free to add them (just have them be consistent and properly named, according to their shade).
+
+---
+
+- **Background / Foreground**: Used as the standard background and foreground (/text) colors for the entire app.
+- **Border, Input, Card, Popover**: Their names speak for themselves. Please ask or open an issue if clarification is needed here.
 
 # What if I need more colors?

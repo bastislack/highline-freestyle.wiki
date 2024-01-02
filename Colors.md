@@ -52,4 +52,9 @@ To use the colors they are written in the form `row-column`, like for example `s
 - **Background / Foreground**: Used as the standard background and foreground (/text) colors for the entire app.
 - **Border, Input, Card, Popover**: Their names speak for themselves. Please ask or open an issue if clarification is needed here.
 
+
 # What if I need more colors?
+
+If more colors are needed than the ones listed above and they don't need to be consistent across the entire app simply use the predefined TailwindCSS colors. A list of all of them with their names can be found [here](https://tailwindcss.com/docs/customizing-colors).
+
+If another color is needed which needs to be consistent across the entire app we are open to adding one more color to the theme. For now we think that having just one color is serving us fairly well but if you disagree feel free to open an issue after reading [#309](https://github.com/bastislack/highline-freestyle/issues/309).

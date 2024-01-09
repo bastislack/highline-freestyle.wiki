@@ -89,11 +89,13 @@ An overview of the data flow from the Google sheet can be seen in the following 
 
 The source of truth for the official tricks and combos is the [Google Sheet](https://docs.google.com/spreadsheets/d/1amLK2b6BQkJ10I3LcbUe-D-wgQpHkcgoIrL10TPkHPo). It can be edited only by @bastislack, while every other person can only make comments to recommend changes.
 
-Both tricks and combos are fetched from the Google Sheet via a GitHub Action, which converts them into yaml-files. It then stores them at `/src/data/tricks` and `/src/data/combos` and automatically opens a pull request, asking for approval of the update. This PR can then be merged by anyone with "Collaborator" rights or higher.
-> [!IMPORTANT]
-> At the time of writing the GitHub action has not been written. The location of the Google Sheet will probably change and it is not clear yet whether the Action is executed at regular intervals or manually.
+Both tricks and combos are fetched from the Google Sheet via a GitHub Action, which converts them into YAML files. It then stores them at `/src/data/tricks` and `/src/data/combos` and automatically opens a pull request, asking for approval of the update. This PR can then be merged by anyone with "Collaborator" rights or higher.
 
-Once the tricks are in the project as yaml-files, they are then managed by a [custom virtual module](https://github.com/bastislack/highline-freestyle/blob/rewrite/src/data/viteDataPlugin.ts#L10-L29). This module exposes the content of the yaml-files to the rest of the App as js objects. It exposes all tricks, all combos and a hash based on all tricks and combos.
+You can find the Action at `.github/workflows/syncsheet.yml`. The Action basically consists of two scripts:
+- `scripts/fetchFromSheet.ts` - can be seen as the "mapper" which converts data in the Google Sheet into YAML files. It takes a Sheet ID and 3 Sheet GIDs (=Table ids), downloads the Tables as TSV *(like CSV, just using Tabs instead of Commas)*, validates the input, and then builds YAML Files for the entries in the Google Sheet.
+- `scripts/createPrForSheetsIfNeeded.ts` - This is expected to run after `fetchFromSheet.ts`. If any changes are detected, this script will create or update a Pull Request with the changed YAML files. A maintainer can then review the changes and approve them. If any errors are spotted they have to be changed in the Google Sheet.
+
+Once the tricks are in the project as YAML files, they are then managed by a [custom virtual module](https://github.com/bastislack/highline-freestyle/blob/rewrite/src/data/viteDataPlugin.ts#L10-L29). This module exposes the content of the YAML files to the rest of the App as JS objects. It exposes all tricks, all combos and a hash based on all tricks and combos.
 
 
 ### 2. Internal handling of official tricks
@@ -105,9 +107,9 @@ From there on out the App works as usual by making use of the local database.
 
 ## Updating of official tricks
 
-Official tricks are updated in the Google Sheet and only there. When the developers decide that the changes should be added to the app, the GitHub action is triggered and the updates of the sheet are applied to the app in the form of updating the yaml-files.
+Official tricks are updated in the Google Sheet and only there. When the developers decide that the changes should be added to the app, the GitHub action is triggered and the updates of the sheet are applied to the app in the form of updating the YAML files.
 
-When the user the updates the app, they receive the new official stickables via the yaml-files. This means that they still need to be updated in the users database. This is fairly straight forward, except for when official stickables get removed from the app. Then these tricks get converted into "archived" stickables on the user side and the user gets promped whether the stickables should be converted to custom ones or whether they should be deleted. The process can be seen in the following flowchart:
+When the user updates the app, they receive the new official stickables via the YAML files. This means that they still need to be updated in the user's database. This is fairly straight forward, except for when official stickables get removed from the app. Then these tricks get converted into "archived" stickables on the user side and the user gets promped whether the stickables should be converted to custom ones or whether they should be deleted. The process can be seen in the following flowchart:
 
 ![update_process drawio](https://github.com/bastislack/highline-freestyle/assets/33333283/09394957-7462-4bc3-a173-d65bdcbfa3b0)
 

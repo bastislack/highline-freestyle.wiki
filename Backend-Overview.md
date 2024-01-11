@@ -14,18 +14,18 @@ On a technical level all of the following elements are defined. Practically, on 
 
 ![img](https://github.com/bastislack/highline-freestyle/blob/rewrite/src/lib/database/db-schema.drawio.png)
 
-### StickableStatus: Official, Custom or Archived
+### StickableStatus: Official, UserDefined or Archived
 
-It is important to understand that the primary key of both tricks and combos is always a composition of their id _and_ their "status". This status can be "official", "custom" or "archived". This means, that official and custom (and archived) tricks do not share the same id space. Two tricks can have the same id and only differ in being and official and a custom trick.
+It is important to understand that the primary key of both tricks and combos is always a composition of their id _and_ their "status". This status can be "official", "userDefined" or "archived". This means, that official and custom (and archived) tricks do not share the same id space. Two tricks can have the same id and only differ in being and official and a custom trick.
 
-The meaning of Official and Custom should be clear: Official tricks are provided with the app, are defined by the developers and can not be altered or deleted by the user (except for the metadata). Custom tricks are created by the user and can be altered arbitrarily or be deleted by the user.
+The meaning of Official and UserDefined should be clear: Official tricks are provided with the app, are defined by the developers and can not be altered or deleted by the user (except for the metadata). UserDefined tricks are created by the user and can be altered arbitrarily or be deleted by the user.
 
-Archived is less obvious and exists for one special case: If an official trick or combo gets deleted and has previously existed in the users database it is not simply deleted. After all, the user might still want to have the trick / combo in their list even though it is not an official one anymore. Therefore, when an official trick is deleted by the developers, the status of the trick on the users devices is changed to "Archived". Then the user is prompted on whether the trick should be deleted or converted into a custom trick.
+Archived is less obvious and exists for one special case: If an official trick or combo gets deleted and has previously existed in the users database it is not simply deleted. After all, the user might still want to have the trick / combo in their list even though it is not an official one anymore. Therefore, when an official trick is deleted by the developers, the status of the trick on the users devices is changed to "Archived". Then the user is prompted on whether the trick should be deleted or converted into a user defined trick.
 
 
 ## Practical usage (abstract)
 
-When dealing with tricks and combos, all database transactions are hidden away behind Database Access Objects (DAOs) and the `[DbObject](https://github.com/bastislack/highline-freestyle/blob/rewrite/src/lib/database/daos/dbObject.ts) "interface". There are two DAOs in the project at the moment: the [TricksDao](https://github.com/bastislack/highline-freestyle/blob/rewrite/src/lib/database/daos/tricksDao.ts) and the [CombosDao](https://github.com/bastislack/highline-freestyle/blob/rewrite/src/lib/database/daos/combosDao.ts). Accordingly there are two classes implementing the [DbObject](https://github.com/bastislack/highline-freestyle/blob/rewrite/src/lib/database/daos/dbObject.ts) "interface": [Trick](https://github.com/bastislack/highline-freestyle/blob/rewrite/src/lib/database/daos/trick.ts) and [Combo](https://github.com/bastislack/highline-freestyle/blob/rewrite/src/lib/database/daos/combo.ts).
+When dealing with tricks and combos, all database transactions are hidden away behind Database Access Objects (DAOs) and the [DbObject](https://github.com/bastislack/highline-freestyle/blob/rewrite/src/lib/database/daos/dbObject.ts) "interface". There are two DAOs in the project at the moment: the [TricksDao](https://github.com/bastislack/highline-freestyle/blob/rewrite/src/lib/database/daos/tricksDao.ts) and the [CombosDao](https://github.com/bastislack/highline-freestyle/blob/rewrite/src/lib/database/daos/combosDao.ts). Accordingly there are two classes implementing the [DbObject](https://github.com/bastislack/highline-freestyle/blob/rewrite/src/lib/database/daos/dbObject.ts) "interface": [Trick](https://github.com/bastislack/highline-freestyle/blob/rewrite/src/lib/database/daos/trick.ts) and [Combo](https://github.com/bastislack/highline-freestyle/blob/rewrite/src/lib/database/daos/combo.ts).
 
 ![dbobjectAndDbObjectDao drawio](https://github.com/bastislack/highline-freestyle/assets/33333283/ffebd916-590c-4812-96a8-c0c80a3c4e03)
 

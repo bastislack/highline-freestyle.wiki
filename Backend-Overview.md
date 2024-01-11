@@ -1,6 +1,3 @@
-> [!WARNING]
-> This article is still being written. It is therefore not complete and has a good chance to contain incorrect information.
-
 This page should give an overview over the data structure and backend of the app. This is not a full description of all details and it never will be. It is more of a collection of important pieces of information and graphics and can be used to point to when talking about the system or as a reference when working on the app. If you are only looking for how to programmatically interact with the backend, refer to sections [Database level](#database-level) and [Practical usage (code)](#practical-usage-(code)).
 
 The most relevant thread on why we ended up on this design can be found in Issue [#239](https://github.com/bastislack/highline-freestyle/issues/239).

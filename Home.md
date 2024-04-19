@@ -6,3 +6,4 @@ Here you can find information for developers. All in the wiki is relevant only f
 - [Internationalization](https://github.com/bastislack/highline-freestyle/wiki/Internationalization)
 - [Colors](https://github.com/bastislack/highline-freestyle/wiki/Colors)
 - [Backend overview](https://github.com/bastislack/highline-freestyle/wiki/Backend-Overview)
+- [User Preferences and Embed Permissions](https://github.com/bastislack/highline-freestyle/wiki/User-Preferences-and-Embed-Permissions)

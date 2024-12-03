@@ -37,10 +37,10 @@ Starting with an example `HelloWorld.vue` component where the text should be tra
    > ```
    In this document you specify a key for every text element you want to translate, in this case "greeting" and "content" together with the appropriate text.
 
-3. Add the following typescript file one level above the folder and update both the name of the typescript file to the name of the folder and and the name of the imported json file to the one you just created.
-   > `src/i18n/helloworld.ts`
+3. Add the following index typescript file to the same folder (and update the name of the folder and the path of the imported json file).
+   > `src/i18n/helloworld/index.ts`
    > ```ts
-   > import en from "./helloworld/helloworld.en.json"
+   > import en from "./helloworld.en.json"
    > 
    > export default ({
    >   en
@@ -87,10 +87,10 @@ Adding another language shall be shown by adding a Spanish translation. Simply a
    > ```
 
    And add import and export the file in the appropriate typescript file. In our example that is would be
-   > `src/i18n/helloworld.ts`
+   > `src/i18n/helloworld/index.ts`
    > ```ts
-   > import en from "./helloworld/helloworld.en.json"
-   > import de from "./helloworld/helloworld.es.json"
+   > import en from "./helloworld.en.json"
+   > import de from "./helloworld.es.json"
    > 
    > export default ({
    >   en, es

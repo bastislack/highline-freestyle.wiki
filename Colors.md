@@ -10,7 +10,7 @@ There currently is and for the foreseeable future there will only be a light the
 
 To use the colors they are written in the form `row-column`, like for example `secondary-300`, `primary` or `destructive-foreground`. Then use them like regular TailwindCSS colors. To set the background to the primary color for example use `bg-primary`. See the descriptions in the following section for explanations on when to use which color.
 
-|  | 50 | 100 | 200 | 300 | 400 | 500 | | 600 | 700 | 800 | 900 | 950 | foreground |
+|  | 50 | 100 | 200 | 300 | 400 | 500 |--- | 600 | 700 | 800 | 900 | 950 | foreground |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | **Main** |
 | primary | ![#eff3fc](https://placehold.co/50x32/eff3fc/eff3fc.png) | ![#d0defb](https://placehold.co/50x32/d0defb/d0defb.png) | | ![#8aacf4](https://placehold.co/50x32/8aacf4/8aacf4.png) | | | ![#2563eb](https://placehold.co/50x32/2563eb/2563eb.png) | | ![#1147bb](https://placehold.co/50x32/1147bb/1147bb.png) | | ![#0d358c](https://placehold.co/50x32/0d358c/0d358c.png) | ![#09235d](https://placehold.co/50x32/09235d/09235d.png) | ![#f8fafc](https://placehold.co/50x32/f8fafc/f8fafc.png) |

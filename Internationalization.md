@@ -40,11 +40,9 @@ Starting with an example `HelloWorld.vue` component where the text should be tra
 3. Add the following index typescript file to the same folder (and update the name of the folder and the path of the imported json file).
    > `src/i18n/helloworld/index.ts`
    > ```ts
-   > import en from "./helloworld.en.json"
+   > import en from "./helloworld.en.json";
    > 
-   > export default ({
-   >   en
-   > })
+   > export default ({ en });
    > ```
 
 4. Now add the this small boilerplate code to the script section of the component and replace the text parts that should be translated as follows (make sure to adjust the path in the first line (`import message from "<path>"`) to your case):
@@ -54,12 +52,10 @@ Starting with an example `HelloWorld.vue` component where the text should be tra
    > import { useI18n } from 'vue-i18n';
    > import messages from "../i18n/helloworld";
    > 
-   > const i18n = useI18n({
+   > const { t } = useI18n({
    >   messages,
    >   useScope: "local"
    > });
-   > 
-   > const {t} = i18n;
    > </script>
    >
    > <template>
@@ -89,12 +85,12 @@ Adding another language shall be shown by adding a Spanish translation. Simply a
    And add import and export the file in the appropriate typescript file. In our example that is would be
    > `src/i18n/helloworld/index.ts`
    > ```ts
-   > import en from "./helloworld.en.json"
-   > import de from "./helloworld.es.json"
+   > import en from "./helloworld.en.json";
+   > import de from "./helloworld.es.json";
    > 
    > export default ({
    >   en, es
-   > })
+   > });
    > ```
 
    Voilà, you're done.
